@@ -37,7 +37,7 @@ const looseJobSchema = jobSchema.extend({
   blocks: z.record(z.string(), z.unknown()).optional(),
   gearSet: z.unknown().optional(),
 });
-// Counts are checked by withinLimit, so an over-limit list keeps its first
+// Counts are checked by eachValid, so an over-limit list keeps its first
 // entries instead of costing the tab or the config.
 const looseTabSchema = tabSchema.extend({
   blocks: z.array(z.unknown()).optional(),
@@ -147,25 +147,33 @@ export function parseConfig(input: unknown): ParseResult {
   };
 }
 
-// The first `limit` entries; each one past it is reported and dropped, so
-// an over-long list costs its extras and not the list's owner.
-function withinLimit(raws: unknown[], limit: number, path: string, context: Context): unknown[] {
+// Reports each entry past `limit` as over it, then calls `use` with each of
+// the first `limit` entries that `schema` accepts, in order, and its path;
+// one it rejects is reported with its issues. Both are dropped: an
+// over-long list or one bad entry costs only those, not the list's owner.
+function eachValid<T>(
+  raws: unknown[],
+  limit: number,
+  path: string,
+  schema: z.ZodType<T>,
+  context: Context,
+  use: (item: T, itemPath: string) => void,
+) {
   for (let index = limit; index < raws.length; index += 1) {
     context.errors.push(`${path}.${index}: over the limit of ${limit}, dropped`);
   }
-  return raws.slice(0, limit);
+  raws.slice(0, limit).forEach((raw, index) => {
+    const itemPath = `${path}.${index}`;
+    const result = schema.safeParse(raw);
+    if (result.success) use(result.data, itemPath);
+    else context.errors.push(...describe(result.error, itemPath));
+  });
 }
 
 function parseTabs(raws: unknown[], context: Context): Tab[] {
   const tabs: Tab[] = [];
-  withinLimit(raws, LIMITS.config.tabs, "tabs", context).forEach((raw, index) => {
-    const path = `tabs.${index}`;
-    const result = looseTabSchema.safeParse(raw);
-    if (!result.success) {
-      context.errors.push(...describe(result.error, path));
-      return;
-    }
-    const { blocks: rawBlocks, pages: rawPages, ...tab } = result.data;
+  eachValid(raws, LIMITS.config.tabs, "tabs", looseTabSchema, context, (loose, path) => {
+    const { blocks: rawBlocks, pages: rawPages, ...tab } = loose;
     if (tabs.some((other) => other.id === tab.id)) {
       context.errors.push(`${path}: duplicate id "${tab.id}", dropped`);
       return;
@@ -186,14 +194,7 @@ function parseTabs(raws: unknown[], context: Context): Tab[] {
 
 function parsePages(raws: unknown[], path: string, context: Context): TabPage[] {
   const pages: TabPage[] = [];
-  withinLimit(raws, LIMITS.tab.pages, path, context).forEach((raw, index) => {
-    const pagePath = `${path}.${index}`;
-    const result = loosePageSchema.safeParse(raw);
-    if (!result.success) {
-      context.errors.push(...describe(result.error, pagePath));
-      return;
-    }
-    const page = result.data;
+  eachValid(raws, LIMITS.tab.pages, path, loosePageSchema, context, (page, pagePath) => {
     if (pages.some((other) => other.id === page.id)) {
       context.errors.push(`${pagePath}: duplicate id "${page.id}", dropped`);
       return;
@@ -209,14 +210,7 @@ function parsePages(raws: unknown[], path: string, context: Context): TabPage[] 
 // names one block.
 function parseBlocks(raws: unknown[], path: string, context: Context): Block[] {
   const blocks: Block[] = [];
-  withinLimit(raws, LIMITS.tab.blocks, path, context).forEach((raw, index) => {
-    const blockPath = `${path}.${index}`;
-    const result = blockSchema.safeParse(raw);
-    if (!result.success) {
-      context.errors.push(...describe(result.error, blockPath));
-      return;
-    }
-    const block = result.data;
+  eachValid(raws, LIMITS.tab.blocks, path, blockSchema, context, (block, blockPath) => {
     if (block.id !== undefined) {
       if (context.blockTypes.has(block.id)) {
         context.errors.push(`${blockPath}: duplicate block id "${block.id}", dropped`);

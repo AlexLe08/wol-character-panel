@@ -7,13 +7,12 @@ the history. Plans live in [`roadmap.md`](roadmap.md).
 
 - Updated: 2026-12-15 by claude
 - Issue: none (the owner asked in chat for a refactor screening)
-- Branch: `claude/project-thread-td78ui`: `EquipmentBody` takes one
-  `LinkContext` prop in place of seven separate ones (25 lines fewer, no
-  markup change), the third of four refactor PRs from the screening.
-- Done: #86 merged the shared browser test helpers. On this branch,
-  `EquipmentPanel` builds the `LinkContext` and `CharacterWindow` passes
-  its own; `compare-markup` finds 0 of 7620 renders differ.
-- Next: after this PR merges, the last one: one loop in `parse.ts` for
-  tabs, pages and blocks. Then the roadmap's Next up: revisiting the
-  tooling freeze (decision 0006).
+- Branch: `claude/project-thread-td78ui`: one loop (`eachValid`) in
+  `src/parse.ts` for tabs, pages and blocks, the last of four refactor
+  PRs from the screening. Same errors in the same order.
+- Done: #87 merged `EquipmentBody` taking one `LinkContext`. On this
+  branch, `parseConfig` gives the same result as `main` on 1200 inputs,
+  and `compare-markup` finds 0 of 7620 renders differ.
+- Next: the roadmap's Next up: revisiting the tooling freeze (decision
+  0006).
 - Open questions: none
