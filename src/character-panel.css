@@ -91,7 +91,10 @@
   outline-offset: 2px;
 }
 
-.cs-visually-hidden {
+/* Also the slot names at full width (the tooltip carries them) unless
+   asked for: still the link's accessible name. */
+.cs-visually-hidden,
+.cs[data-cs-labels="narrow"] .cs-slot__label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -157,21 +160,26 @@
   gap: 0.35rem;
 }
 
-/* The row's square buttons, links and the job menu's toggle alike. Hosts
-   put the class on their own gearSetEnd control to match. */
-.cs__gear-button {
+/* Square buttons: the row's buttons, links and the job menu's toggle
+   alike (hosts put the class on their own gearSetEnd control to match),
+   and a fields row's detail button (its size is under Blocks). */
+.cs__gear-button,
+.cs-field__detail {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
   padding: 0;
   border: 1px solid var(--cs-rule-strong);
   border-radius: var(--cs-radius);
   background: var(--cs-panel);
   color: var(--cs-accent);
   font: 500 0.6875rem/1 var(--cs-font-technical);
-  text-decoration: none;
   cursor: pointer;
+}
+
+.cs__gear-button {
+  width: 2rem;
+  height: 2rem;
+  text-decoration: none;
 }
 
 span.cs__gear-button {
@@ -187,7 +195,9 @@ span.cs__gear-button {
 a.cs__gear-button:hover,
 button.cs__gear-button:hover,
 .cs__jobs-toggle:hover,
-.cs__jobs:has(.cs__jobs-list:popover-open) .cs__jobs-toggle {
+.cs__jobs:has(.cs__jobs-list:popover-open) .cs__jobs-toggle,
+.cs-field__detail:hover,
+.cs-field__detail:has(+ .cs-detail:popover-open) {
   border-color: var(--cs-accent);
 }
 
@@ -473,8 +483,13 @@ button.cs__gear-button:hover,
   text-decoration: none;
 }
 
+/* The icon square: slots, tooltips, and fields, levels and progress rows
+   (their size is under Blocks). */
 .cs-slot__square,
-.cs-tip__icon {
+.cs-tip__icon,
+.cs-field__icon,
+.cs-level__icon,
+.cs-track__icon {
   display: grid;
   place-items: center;
   border: 1px solid var(--cs-rule-strong);
@@ -511,17 +526,6 @@ button.cs__gear-button:hover,
   font-size: 0.75rem;
   line-height: 1.2;
   text-align: center;
-}
-
-/* Names hidden at full width (the tooltip carries them) unless asked for;
-   still the link's accessible name. */
-.cs[data-cs-labels="narrow"] .cs-slot__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 a.cs-slot__face:hover .cs-slot__square,
@@ -1255,21 +1259,6 @@ span.cs-stat__face[tabindex] {
   text-decoration: none;
 }
 
-.cs-field__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--cs-rule-strong);
-  border-radius: var(--cs-radius);
-  background: var(--cs-square-bg);
-  color: var(--cs-accent);
-  font-family: var(--cs-font-technical);
-  font-size: 0.6875rem;
-  font-weight: 500;
-}
-
 .cs-field__text {
   display: grid;
   min-width: 0;
@@ -1314,23 +1303,9 @@ a.cs-field__line[aria-current="true"] .cs-field__value {
 }
 
 .cs-field__detail {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  padding: 0;
-  border: 1px solid var(--cs-rule-strong);
-  border-radius: var(--cs-radius);
-  background: var(--cs-panel);
-  color: var(--cs-accent);
-  font: 500 0.6875rem/1 var(--cs-font-technical);
-  cursor: pointer;
-}
-
-.cs-field__detail:hover,
-.cs-field__detail:has(+ .cs-detail:popover-open) {
-  border-color: var(--cs-accent);
 }
 
 .cs-field__detail .cs-icon {
@@ -1404,20 +1379,14 @@ a.cs-field__line[aria-current="true"] .cs-field__value {
   gap: 0.5rem;
 }
 
+/* The rows' icon squares (fields too), smaller than a slot's. */
+.cs-field__icon,
 .cs-level__icon,
 .cs-track__icon {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border: 1px solid var(--cs-rule-strong);
-  border-radius: var(--cs-radius);
-  background: var(--cs-square-bg);
-  color: var(--cs-accent);
-  font-family: var(--cs-font-technical);
   font-size: 0.6875rem;
-  font-weight: 500;
 }
 
 .cs-level__icon .cs-icon,
@@ -1820,7 +1789,9 @@ span.cs-track__face[tabindex] .cs-track__label {
 }
 
 .cs[data-cs-theme="game"] .cs-slot__square,
-.cs[data-cs-theme="game"] .cs-tip__icon {
+.cs[data-cs-theme="game"] .cs-tip__icon,
+.cs[data-cs-theme="game"] .cs-level__icon,
+.cs[data-cs-theme="game"] .cs-track__icon {
   border-color: #6f8fb8;
   color: #f1e9d4;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5), inset 0 2px 6px rgb(255 255 255 / 0.12);
@@ -1867,8 +1838,10 @@ span.cs-track__face[tabindex] .cs-track__label {
   border-radius: 50%;
 }
 
-/* The gear-set row's square bevelled buttons. */
-.cs[data-cs-theme="game"] .cs__gear-button {
+/* The gear-set row's square bevelled buttons, and a fields row's detail
+   button. */
+.cs[data-cs-theme="game"] .cs__gear-button,
+.cs[data-cs-theme="game"] .cs-field__detail {
   border-color: #5b5e6c;
   background: linear-gradient(180deg, #3a3b46, #22232a);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 -1px 2px rgb(0 0 0 / 0.5);
@@ -1879,7 +1852,9 @@ span.cs-track__face[tabindex] .cs-track__label {
 .cs[data-cs-theme="game"] button.cs__gear-button:hover,
 .cs[data-cs-theme="game"] .cs__jobs-toggle:hover,
 .cs[data-cs-theme="game"] .cs__jobs:has(.cs__jobs-list:popover-open) .cs__jobs-toggle,
-.cs[data-cs-theme="game"] .cs__gear-button[aria-current="true"] {
+.cs[data-cs-theme="game"] .cs__gear-button[aria-current="true"],
+.cs[data-cs-theme="game"] .cs-field__detail:hover,
+.cs[data-cs-theme="game"] .cs-field__detail:has(+ .cs-detail:popover-open) {
   border-color: var(--cs-accent);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 8px rgb(226 194 127 / 0.4);
 }
@@ -2083,34 +2058,15 @@ span.cs-track__face[tabindex] .cs-track__label {
   color: var(--cs-accent);
 }
 
-/* Lists and detail windows: the orange level cap, bevelled icon squares
-   and detail button, and a framed window with a title bar. */
+/* Lists and detail windows: the orange level cap and a framed window with
+   a title bar. Their bevelled icon squares are with the slots', and the
+   detail button with the gear-set row's buttons. */
 .cs[data-cs-theme="game"] {
   --cs-level-highlight: #f2a54a;
 }
 
-.cs[data-cs-theme="game"] .cs-level__icon,
-.cs[data-cs-theme="game"] .cs-track__icon {
-  border-color: #6f8fb8;
-  color: #f1e9d4;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5), inset 0 2px 6px rgb(255 255 255 / 0.12);
-}
-
 .cs[data-cs-theme="game"] .cs-track__caption {
   color: #f2a54a;
-}
-
-.cs[data-cs-theme="game"] .cs-field__detail {
-  border-color: #5b5e6c;
-  background: linear-gradient(180deg, #3a3b46, #22232a);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 -1px 2px rgb(0 0 0 / 0.5);
-  color: #f1e9d4;
-}
-
-.cs[data-cs-theme="game"] .cs-field__detail:hover,
-.cs[data-cs-theme="game"] .cs-field__detail:has(+ .cs-detail:popover-open) {
-  border-color: var(--cs-accent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 8px rgb(226 194 127 / 0.4);
 }
 
 .cs[data-cs-theme="game"] .cs-detail {
