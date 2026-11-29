@@ -1,11 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { WCAG } from "./helpers.ts";
 
 // The demo's portrait upload (playground only): the chosen file becomes a
 // blob: URL in every job's portrait, held in the tab, never in the page's
 // URL; Remove and a reload bring the example's portrait back.
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 // Any image will do: the playground's own, which the portrait then shows
 // from a blob: URL rather than from /portrait.svg. (Relative to the

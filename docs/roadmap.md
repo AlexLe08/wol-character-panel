@@ -596,6 +596,12 @@
   selector, value and cascade order before and after (no declaration
   lost or added, no order flip between rules that can hit one element);
   the browser tests and axe run in CI.
+- Shared browser test helpers (2026-12-15, the second refactor from the
+  2026-11-29 screening): the focus-ring walk the panel and window specs each had
+  (`walkFocusRings`), `box()`, and the axe check (`violations()` and the
+  WCAG tags, which four specs had) are in `browser/helpers.ts`. Each test
+  keeps its own selector, Tab bound and assertions; still 179 tests. 32
+  lines fewer in `browser/`.
 
 ## Tooling plan (done)
 

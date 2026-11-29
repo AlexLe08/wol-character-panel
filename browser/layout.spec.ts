@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { pointerAway, slot, tabTo, tooltipOf } from "./helpers.ts";
+import { box, pointerAway, slot, tabTo, tooltipOf, walkFocusRings } from "./helpers.ts";
 
 // Focus rings on everything focusable, and the container query's two
 // layouts.
@@ -7,56 +7,13 @@ import { pointerAway, slot, tabTo, tooltipOf } from "./helpers.ts";
 for (const theme of ["document", "game"]) {
   test(`every focusable element in the panel shows a focus ring (${theme})`, async ({ page }) => {
     await page.goto(`/?view=equipment&fixture=portfolio&theme=${theme}`);
-    // Count with the job menu open, so its links count too; the walk opens
-    // it from the keyboard when it reaches the toggle (focus landing outside
-    // the menu closes it, so it can't be opened ahead).
-    const list = page.locator(".cs__jobs-list");
-    await list.evaluate((element: HTMLElement) => element.showPopover());
-    const focusable = await page.locator(".cs").locator("a, button, [tabindex='0']").count();
-    await list.evaluate((element: HTMLElement) => element.hidePopover());
-
-    const seen: string[] = [];
-    let entered = false;
-    let left = false;
-    // The playground's controls come first; this bound only stops a runaway.
-    for (let i = 0; i < 100 && !left; i++) {
-      await page.keyboard.press("Tab");
-      const focused = await page.evaluate(() => {
-        const el = document.activeElement as HTMLElement | null;
-        if (!el?.closest(".cs")) return null;
-        const style = getComputedStyle(el);
-        return {
-          name: `${el.tagName.toLowerCase()} "${el.textContent?.trim().slice(0, 30)}"`,
-          outline: style.outlineStyle,
-          width: parseFloat(style.outlineWidth),
-          toggle: el.classList.contains("cs__jobs-toggle"),
-        };
-      });
-      if (!focused) {
-        left = entered;
-        continue;
-      }
-      entered = true;
-      seen.push(focused.name);
-      expect(focused.outline, `${focused.name} has an outline`).not.toBe("none");
-      expect(focused.width, `${focused.name} outline width`).toBeGreaterThanOrEqual(2);
-      if (focused.toggle) {
-        await page.keyboard.press("Enter");
-        await expect(list).toBeVisible();
-      }
-    }
-    // Tab walked through the whole panel and out, reaching every link, the
-    // menu toggle, and every tooltip-only slot.
-    expect(left, "Tab left the panel").toBe(true);
+    // Tab walks through the whole panel and out, reaching every link, the
+    // menu toggle, and every tooltip-only slot. The playground's controls
+    // come first; the bound only stops a runaway.
+    const { seen, focusable } = await walkFocusRings(page, "a, button, [tabindex='0']", 100, "panel");
     expect(focusable).toBeGreaterThan(0);
     expect(seen).toHaveLength(focusable);
   });
-}
-
-async function box(page: Page, selector: string) {
-  const found = await page.locator(selector).first().boundingBox();
-  expect(found, `${selector} is laid out`).not.toBeNull();
-  return found!;
 }
 
 test("wide: the portrait sits between the columns, slot names hidden", async ({ page }) => {
