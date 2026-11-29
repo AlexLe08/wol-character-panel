@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { faceUnder, tapThrough } from "./SlotHover.tsx";
+import { escapeHidesTip, faceUnder, listenForKeyDown, tapThrough } from "./SlotHover.tsx";
 
-// Which slot or row a tap on an open tooltip goes to, with stand-ins for
-// the elements at the tap's point (Node has no DOM). The browser tests run
-// it for real (browser/tooltips.spec.ts, "on a touch screen").
+// What the tooltips' client code decides, with stand-ins for the elements
+// and events (Node has no DOM). The browser tests run it for real
+// (browser/tooltips.spec.ts: "on a touch screen", and Escape).
 
 type Fake = HTMLElement & { parentElement: Fake | null; focus: ReturnType<typeof vi.fn> };
 
@@ -121,5 +121,63 @@ describe("tapThrough", () => {
     const { nextFace, elementsFromPoint } = tap({ wrapper: "nextHover" });
     expect(elementsFromPoint).not.toHaveBeenCalled();
     expect(nextFace.focus).not.toHaveBeenCalled();
+  });
+});
+
+describe("escapeHidesTip", () => {
+  // A keydown, and a SlotHover wrapper holding a tooltip (or none) whose
+  // computed display is `display`.
+  function press({ key = "Escape", defaultPrevented = false, tip = true, display = "block" } = {}) {
+    const preventDefault = vi.fn();
+    const tipElement = {} as Element;
+    const hover = { querySelector: (selector: string) => (tip && selector === ".cs-tip" ? tipElement : null) };
+    const getStyle = vi.fn(() => ({ display }));
+    const hides = escapeHidesTip({ key, defaultPrevented, preventDefault }, hover, getStyle);
+    return { hides, preventDefault, getStyle, tipElement };
+  }
+
+  it("hides a showing tooltip and cancels the Escape", () => {
+    const { hides, preventDefault, getStyle, tipElement } = press();
+    expect(hides).toBe(true);
+    expect(getStyle).toHaveBeenCalledWith(tipElement);
+    // Cancelled, so a detail window around the row stays open.
+    expect(preventDefault).toHaveBeenCalledOnce();
+  });
+
+  it("leaves other keys alone", () => {
+    const { hides, preventDefault } = press({ key: "Enter" });
+    expect(hides).toBe(false);
+    expect(preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("leaves an Escape something else already took", () => {
+    const { hides, preventDefault } = press({ defaultPrevented: true });
+    expect(hides).toBe(false);
+    expect(preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("leaves the Escape when the tooltip isn't showing, so a popover can close on it", () => {
+    const { hides, preventDefault } = press({ display: "none" });
+    expect(hides).toBe(false);
+    expect(preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("leaves the Escape with no tooltip or no wrapper", () => {
+    expect(press({ tip: false }).hides).toBe(false);
+    const escape = { key: "Escape", defaultPrevented: false, preventDefault: vi.fn() };
+    expect(escapeHidesTip(escape, null, () => ({ display: "block" }))).toBe(false);
+    expect(escape.preventDefault).not.toHaveBeenCalled();
+  });
+});
+
+describe("listenForKeyDown", () => {
+  it("listens for keydown on the document until cleaned up", () => {
+    const doc = { addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    const onKeyDown = vi.fn();
+    const stop = listenForKeyDown(doc, onKeyDown);
+    expect(doc.addEventListener).toHaveBeenCalledWith("keydown", onKeyDown);
+    expect(doc.removeEventListener).not.toHaveBeenCalled();
+    stop();
+    expect(doc.removeEventListener).toHaveBeenCalledWith("keydown", onKeyDown);
   });
 });

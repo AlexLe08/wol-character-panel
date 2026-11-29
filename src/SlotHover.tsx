@@ -23,23 +23,13 @@ export function SlotHover({ children }: { children: ReactNode }) {
   const [dismissed, setDismissed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Hides the tooltip if it shows (by CSS: hover, focus, or a tap), and
-  // cancels the Escape so nothing else closes on it.
   const dismiss = (event: KeyboardEvent | ReactKeyboardEvent) => {
-    if (event.key !== "Escape" || event.defaultPrevented) return;
-    const tip = ref.current?.querySelector(".cs-tip");
-    if (!tip || getComputedStyle(tip).display === "none") return;
-    event.preventDefault();
-    setDismissed(true);
+    if (escapeHidesTip(event, ref.current)) setDismissed(true);
   };
 
   // A hovered slot usually doesn't have focus, so its own onKeyDown never
   // sees the key: listen on the document while the pointer is over it.
-  useEffect(() => {
-    if (!hovered) return;
-    document.addEventListener("keydown", dismiss);
-    return () => document.removeEventListener("keydown", dismiss);
-  }, [hovered]);
+  useEffect(() => (hovered ? listenForKeyDown(document, dismiss) : undefined), [hovered]);
 
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- not a control: it only hears Escape and pointer events from the slot's own focusable face inside it
@@ -59,6 +49,31 @@ export function SlotHover({ children }: { children: ReactNode }) {
       {children}
     </div>
   );
+}
+
+// Whether an Escape keydown hides the tooltip in `hover` (the SlotHover
+// wrapper): it does when the tooltip shows (by CSS: hover, focus, or a
+// tap) and nothing has taken the key yet. Then it cancels the Escape, so
+// nothing else closes on it. `getStyle` is for tests.
+export function escapeHidesTip(
+  event: Pick<KeyboardEvent, "key" | "defaultPrevented" | "preventDefault">,
+  hover: Pick<Element, "querySelector"> | null,
+  getStyle: (element: Element) => Pick<CSSStyleDeclaration, "display"> = getComputedStyle,
+): boolean {
+  if (event.key !== "Escape" || event.defaultPrevented) return false;
+  const tip = hover?.querySelector(".cs-tip");
+  if (!tip || getStyle(tip).display === "none") return false;
+  event.preventDefault();
+  return true;
+}
+
+// Calls `onKeyDown` for each keydown on `doc`; returns the cleanup.
+export function listenForKeyDown(
+  doc: Pick<Document, "addEventListener" | "removeEventListener">,
+  onKeyDown: (event: KeyboardEvent) => void,
+) {
+  doc.addEventListener("keydown", onKeyDown);
+  return () => doc.removeEventListener("keydown", onKeyDown);
 }
 
 // On a touch screen a tooltip shows while its slot or row has focus, and
