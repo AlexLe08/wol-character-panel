@@ -142,18 +142,12 @@ export function CharacterWindow({
         {equipment && (
           <div className="cs__equipment">
             <EquipmentBody
-              config={config}
-              job={job}
+              context={context}
               idPrefix={idPrefix}
               basePath={currentHref}
-              currentHref={currentHref}
-              jobParam={jobParam}
-              ownParams={ownParams}
               parts={body}
               gearSetEnd={gearSetEnd}
-              renderLink={renderLink}
               renderPortrait={renderPortrait}
-              isParamActive={isParamActive}
             />
           </div>
         )}

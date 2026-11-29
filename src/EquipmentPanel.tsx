@@ -125,17 +125,12 @@ export function EquipmentPanel({
       {bar && <Bar config={config} label={label} characterName={characterName} />}
 
       <EquipmentBody
-        config={config}
-        job={job}
+        context={{ config, job, jobParam, ownParams: [jobParam], currentHref, renderLink, isParamActive }}
         idPrefix={idPrefix}
         basePath={basePath}
-        currentHref={currentHref}
-        jobParam={jobParam}
         parts={body}
         gearSetEnd={gearSetEnd}
-        renderLink={renderLink}
         renderPortrait={renderPortrait}
-        isParamActive={isParamActive}
       />
     </section>
   );
