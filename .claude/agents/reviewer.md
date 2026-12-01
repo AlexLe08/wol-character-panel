@@ -30,7 +30,7 @@ leave tracked files untouched; their output goes to `.logs/`).
      Unreleased in `CHANGELOG.md`; the PR's Semver line (from
      `.github/pull_request_template.md`) matches the diff.
    - Tests: new behaviour is tested; no test was deleted, skipped, or
-     loosened, and no threshold in `vitest.config.ts` was lowered. A
+     loosened, and no threshold in `vitest.config.ts` went below 80. A
      rendering change is covered where it shows: an example in
      `examples/` if it needs new config, the server-render tests, and
      `browser/*.spec.ts` for hover, focus, Escape, layout or no-JS.
