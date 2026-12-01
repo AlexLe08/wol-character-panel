@@ -568,6 +568,13 @@
   install and `$schema` notes, the badges) and brought the docs that
   named 2.0 as unreleased up to date (`SECURITY.md` now supports 2.x,
   `CLAUDE.md`, the release-prep skill, this roadmap).
+- SlotHover's Escape check tested (2026-11-29, first PR of a refactor
+  screening): the check (`escapeHidesTip`) and the document listener
+  (`listenForKeyDown`) moved out of the component into plain functions,
+  as `JobMenuFocus.tsx`'s `watchFocus` is, with unit tests. Coverage rose
+  to 98.6/98.4/96.3/99.0 and the thresholds to 98/98/96/98, which leaves
+  room for the refactors that follow to cut covered code. No change in
+  behaviour; the browser tests still run Escape for real.
 
 ## Tooling plan (done)
 

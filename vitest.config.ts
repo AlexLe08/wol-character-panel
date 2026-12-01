@@ -18,12 +18,12 @@ export default defineConfig({
       // .logs/coverage/index.html for the line-by-line report.
       reportsDirectory: ".logs/coverage",
       reporter: ["text", "html"],
-      // Just under the current numbers (raised 2026-11-12 with the window
-      // component). Raise them when coverage goes up; lowering one is a
+      // Just under the current numbers (raised 2026-11-29 with SlotHover's
+      // Escape tests). Raise them when coverage goes up; lowering one is a
       // decision for review. SlotHover.tsx is the gap: its handlers only run
-      // in a browser (as does JobMenuFocus.tsx's useEffect; what it calls,
-      // watchFocus, is tested).
-      thresholds: { statements: 97, branches: 97, functions: 95, lines: 97 },
+      // in a browser (as do the useEffects; what they call, escapeHidesTip,
+      // listenForKeyDown and JobMenuFocus.tsx's watchFocus, is tested).
+      thresholds: { statements: 98, branches: 98, functions: 96, lines: 98 },
     },
   },
 });
