@@ -171,9 +171,10 @@ host), never `npm link` (two copies of React). No check depends on one.
   `react-dom/server` in Node (`src/EquipmentPanel.test.tsx`; no DOM).
   `src/entries.test.ts` snapshots each entry's runtime export names:
   changing that snapshot is a semver decision (removal is major), not a
-  fix. Coverage thresholds in `vitest.config.ts` sit just under the
-  current numbers; raise them when coverage rises, never lower them to
-  pass. Every `examples/*.json` must parse cleanly
+  fix. Coverage thresholds in `vitest.config.ts` are an 80% floor
+  ([decision 0013](docs/decisions/0013-coverage-floor-at-80.md)), not
+  the current numbers: new behaviour still gets tests, and a threshold
+  never goes below 80 to pass. Every `examples/*.json` must parse cleanly
   (`src/examples.test.ts`) and render (`src/EquipmentPanel.test.tsx`).
 - What needs a browser is Playwright, in `browser/*.spec.ts`, against the
   playground: tooltips on hover and focus, Escape, focus rings, the
