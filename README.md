@@ -307,5 +307,6 @@ lists what each release changed for hosts.
 ## License
 
 [MIT](https://github.com/AlexLe08/wol-character-panel/blob/main/LICENSE),
-© 2026 Alexander Le ([@AlexLe08](https://github.com/AlexLe08)). Copies
-and substantial portions keep the copyright and license notice.
+© 2026 Alexander Le ([@AlexLe08](https://github.com/AlexLe08)). All
+copies or substantial portions must include the copyright and license
+notice.
