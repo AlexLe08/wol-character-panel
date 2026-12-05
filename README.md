@@ -304,4 +304,8 @@ lists what each release changed for hosts.
   (with the development and releasing notes)
   and [security](https://github.com/AlexLe08/wol-character-panel/blob/main/SECURITY.md).
 
-MIT licensed.
+## License
+
+[MIT](https://github.com/AlexLe08/wol-character-panel/blob/main/LICENSE),
+© 2026 Alexander Le ([@AlexLe08](https://github.com/AlexLe08)). Copies
+and substantial portions keep the copyright and license notice.

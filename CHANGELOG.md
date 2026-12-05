@@ -13,6 +13,11 @@ A PR that changes what's published adds its line under Unreleased; the
 
 ## [Unreleased]
 
+### Changed
+
+- The README ends with a License section naming the author, in place of
+  the line "MIT licensed."
+
 ## [2.0.0] - 2026-11-26
 
 The first stable 2.0 release. It includes everything in 2.0.0-beta.0 to
