@@ -18,12 +18,13 @@ export default defineConfig({
       // .logs/coverage/index.html for the line-by-line report.
       reportsDirectory: ".logs/coverage",
       reporter: ["text", "html"],
-      // Just under the current numbers (raised 2026-11-29 with SlotHover's
-      // Escape tests). Raise them when coverage goes up; lowering one is a
-      // decision for review. SlotHover.tsx is the gap: its handlers only run
-      // in a browser (as do the useEffects; what they call, escapeHidesTip,
-      // listenForKeyDown and JobMenuFocus.tsx's watchFocus, is tested).
-      thresholds: { statements: 98, branches: 98, functions: 96, lines: 98 },
+      // A floor, not the current numbers (decision 0013): some code doesn't
+      // need a test of its own, so coverage may move above it without the
+      // thresholds following. New behaviour still gets tests. SlotHover.tsx
+      // is the known gap: its handlers only run in a browser (as do the
+      // useEffects; what they call, escapeHidesTip, listenForKeyDown and
+      // JobMenuFocus.tsx's watchFocus, is tested).
+      thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
     },
   },
 });

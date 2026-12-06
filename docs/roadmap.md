@@ -575,6 +575,11 @@
   to 98.6/98.4/96.3/99.0 and the thresholds to 98/98/96/98, which leaves
   room for the refactors that follow to cut covered code. No change in
   behaviour; the browser tests still run Escape for real.
+- Coverage thresholds an 80% floor (2026-12-01, the owner's request,
+  decision 0013): `vitest.config.ts` at 80/80/80/80 instead of just under
+  the current numbers, since some code doesn't need a test of its own.
+  `CLAUDE.md` and the `reviewer` agent say so: a threshold doesn't go
+  below 80, and new behaviour still gets tests.
 
 ## Tooling plan (done)
 
