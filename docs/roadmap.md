@@ -575,18 +575,12 @@
   to 98.6/98.4/96.3/99.0 and the thresholds to 98/98/96/98, which leaves
   room for the refactors that follow to cut covered code. No change in
   behaviour; the browser tests still run Escape for real.
-- After-2.0.0-tag checks (2026-12-09): all passed. The Release workflow
-  for `v2.0.0` and the Demo workflow that followed it succeeded; `npm
-  view @solution-nine/wol-character-panel dist-tags` shows `{ latest:
-  '2.0.0' }` with no `next` tag left, and `npm view
-  @solution-nine/wol-character-panel@2.0.0 dist.attestations` shows an
-  SLSA provenance attestation. Both live demos
-  (`https://alexle08.github.io/wol-character-panel/` and `/next/`)
-  serve JS bundles (`assets/index-DCbkWSKa.js` and
-  `assets/index-CMO9-sUK.js`) reporting `2.0.0` (backtick-quoted in the
-  Vite build) and no beta version, and the README's `@2` `$schema` URL
-  (`https://cdn.jsdelivr.net/npm/@solution-nine/wol-character-panel@2/character-panel.schema.json`)
-  resolves on jsDelivr with that same `$id`.
+- After the 2.0.0 tag (#83, 2026-12-09): all passed. The Release workflow
+  for `v2.0.0` (2026-11-27) and the Demo deploy after it succeeded; npm's
+  dist-tags are `latest: 2.0.0` with `next` removed, 2.0.0 has an SLSA
+  provenance attestation, both demos (root and `/next/`) serve 2.0.0 and no
+  beta, and the README's `@2` `$schema` URL resolves on jsDelivr with a
+  matching `$id`. Docs only.
 
 ## Tooling plan (done)
 

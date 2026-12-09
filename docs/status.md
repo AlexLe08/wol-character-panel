@@ -7,12 +7,12 @@ the history. Plans live in [`roadmap.md`](roadmap.md).
 
 - Updated: 2026-12-09 by agy
 - Issue: #82
-- Branch: `agy/docs-after-tag-checks`: runs the after-2.0.0-tag checks
-  and moves the roadmap item into Done. Docs only.
+- Branch: `agy/docs-after-tag-checks` (PR #83): records the
+  after-2.0.0-tag checks in `docs/roadmap.md`, revised to the review's
+  short prose summary. Docs only.
 - Done: 2.0.0 released on 2026-11-26 (#75); the last change on `main`
   added `AGENTS.md` and `docs/status.md` (#81). On this branch, all
-  after-2.0.0-tag checks passed and `docs/roadmap.md` records the
-  results.
+  after-2.0.0-tag checks passed and `docs/roadmap.md` records them.
 - Next: two PRs wait on the owner's merge: #78 (coverage thresholds an
   80% floor, decision 0013) and #80 (Dependabot's dev-dependency bumps).
   The refactors that follow #78 come after it, then the roadmap's Next
