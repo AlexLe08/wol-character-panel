@@ -575,6 +575,12 @@
   to 98.6/98.4/96.3/99.0 and the thresholds to 98/98/96/98, which leaves
   room for the refactors that follow to cut covered code. No change in
   behaviour; the browser tests still run Escape for real.
+- After the 2.0.0 tag (#83, 2026-12-09): all passed. The Release workflow
+  for `v2.0.0` (2026-11-27) and the Demo deploy after it succeeded; npm's
+  dist-tags are `latest: 2.0.0` with `next` removed, 2.0.0 has an SLSA
+  provenance attestation, both demos (root and `/next/`) serve 2.0.0 and no
+  beta, and the README's `@2` `$schema` URL resolves on jsDelivr with a
+  matching `$id`. Docs only.
 
 ## Tooling plan (done)
 
@@ -587,13 +593,7 @@ Agreed 2026-11-08 after a review of the repository as extracted.
 
 ## Next up
 
-1. **After the 2.0.0 tag (owner):** the Release workflow publishes it with
-   provenance and `npm view @solution-nine/wol-character-panel dist-tags`
-   shows `latest` on 2.0.0; the demo's root shows 2.0.0 and `/next/`
-   falls back to it; the README's `@2` `$schema` URL resolves on jsDelivr;
-   optionally `npm dist-tag rm @solution-nine/wol-character-panel next`,
-   which still names beta.5.
-2. **The tooling freeze:** [decision 0006](decisions/0006-tooling-freeze.md)
+1. **The tooling freeze:** [decision 0006](decisions/0006-tooling-freeze.md)
    says to revisit it after the 2.0 release.
 
 Nothing else is planned; candidates are under Later.
