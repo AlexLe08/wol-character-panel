@@ -1,8 +1,13 @@
 # CLAUDE.md
 
-Project instructions for Claude Code. Personal working-style preferences
-live in `CLAUDE.local.md` (gitignored). Current status and next steps live
-in `docs/roadmap.md`. `README.md` is the host's quick start (what it's
+@AGENTS.md
+
+Project instructions for every AI agent working here: Claude Code reads
+this file, and other agents start from `AGENTS.md`, which points here and
+holds the handoff rules between agents. Personal working-style
+preferences live in `CLAUDE.local.md` (gitignored). Plans and next steps
+live in `docs/roadmap.md`; where the work in progress stands lives in
+`docs/status.md`. `README.md` is the host's quick start (what it's
 for, the accessibility its tests check, entries, a small config, usage,
 behaviour in brief, theming, versioning), kept to what a host needs to
 get the panel working; the detail lives in `docs/`: `config.md` (every config field),
