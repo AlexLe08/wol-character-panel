@@ -581,6 +581,11 @@
   provenance attestation, both demos (root and `/next/`) serve 2.0.0 and no
   beta, and the README's `@2` `$schema` URL resolves on jsDelivr with a
   matching `$id`. Docs only.
+- Coverage thresholds an 80% floor (2026-12-01, the owner's request,
+  decision 0013): `vitest.config.ts` at 80/80/80/80 instead of just under
+  the current numbers, since some code doesn't need a test of its own.
+  `CLAUDE.md` and the `reviewer` agent say so: a threshold doesn't go
+  below 80, and new behaviour still gets tests.
 
 ## Tooling plan (done)
 
