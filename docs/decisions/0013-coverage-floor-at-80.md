@@ -28,7 +28,12 @@ The thresholds are 80% for statements, branches, functions and lines: a
 floor, not a mark kept just under the current numbers. A threshold
 doesn't go below 80 to pass, and new behaviour still gets tests.
 
-**Why:** TODO(Alex)
+**Why:** We don't need more tests just for coverage. I believe in
+prioritizing the tests showing that the feature's main goals work first
+before worrying about niche edge cases. Lowering this may also help keep
+AI in check from possibly trying to create more tests just to fill the
+count to make the coverage threshold pass. It is likely that this number
+may be tweaked multiple times over development to find an ideal one.
 
 ## Consequences
 
