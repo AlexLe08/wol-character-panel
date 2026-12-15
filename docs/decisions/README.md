@@ -28,3 +28,4 @@ later change can tell a deliberate choice from an accident.
 | [0010](0010-job-menu-popover.md) | The job menu is a popover of links, anchored below the gear-set row, not a `<details>` | Accepted · 2026-11-19 |
 | [0011](0011-readme-screenshots-committed.md) | The README's screenshots are committed under `docs/media/v<major>/`, compressed, shown by absolute URL, not published | Accepted · 2026-11-21 |
 | [0012](0012-developed-and-tested-on-its-own.md) | The package is developed and tested on its own; no check depends on a host | Accepted · 2026-11-26 |
+| [0013](0013-coverage-floor-at-80.md) | Coverage thresholds are an 80% floor, not the current numbers | Accepted · 2026-12-01 |
