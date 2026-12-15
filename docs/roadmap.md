@@ -602,6 +602,12 @@
   WCAG tags, which four specs had) are in `browser/helpers.ts`. Each test
   keeps its own selector, Tab bound and assertions; still 179 tests. 32
   lines fewer in `browser/`.
+- `EquipmentBody` takes one link context (2026-12-15, the third refactor
+  from the 2026-11-29 screening): it took the seven settings every link
+  needs one by one and built a `LinkContext` from them, as
+  `CharacterWindow` already did for its rows; now both components build
+  it and pass it in. 25 lines fewer in `src/`. `compare-markup` found no
+  difference in 7620 renders.
 
 ## Tooling plan (done)
 

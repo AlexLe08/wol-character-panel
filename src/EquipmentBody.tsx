@@ -1,12 +1,12 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { ActionLink, type LinkContext, type RenderLink } from "./ActionLink.tsx";
+import { ActionLink, type LinkContext } from "./ActionLink.tsx";
 import { GearSetRow, gearSetFor } from "./GearSet.tsx";
 import { glyph, TOOLBAR_ICONS } from "./icons.tsx";
 import { isActionActive } from "./resolve.ts";
 import { LIMITS } from "./schema.ts";
 import { SlotHover } from "./SlotHover.tsx";
 import { TooltipCard } from "./Tooltip.tsx";
-import type { CharacterPanelConfig, Job, Portrait, SlotContent, SlotDef, SlotPosition } from "./types.ts";
+import type { Portrait, SlotContent, SlotDef, SlotPosition } from "./types.ts";
 
 // The equipment pane's inside, shared by the components that draw it (no
 // entry exports it):
@@ -43,40 +43,26 @@ export function defaultPortrait(portrait: Portrait) {
 }
 
 export function EquipmentBody({
-  config,
-  job,
+  context,
   idPrefix,
   basePath,
-  currentHref,
-  jobParam,
-  ownParams = [jobParam],
   parts,
   gearSetEnd,
-  renderLink,
   renderPortrait,
-  isParamActive,
 }: {
-  config: CharacterPanelConfig;
-  job: Job;
+  // The config, job and link settings, as the component around it built
+  // them for every link it draws.
+  context: LinkContext;
   // Makes tooltip ids unique, even with two panels on one page.
   idPrefix: string;
   // The page the pane is on, for the job menu's links.
   basePath: string;
-  // This job's own URL, which a param action adds its parameter to.
-  currentHref: string;
-  jobParam: string;
-  // The query parameters the component owns (jobParam, and the window's
-  // tabParam and pageParam): a param action naming one renders without a
-  // link, so a slot, row or gear-set link can't clobber them.
-  ownParams?: readonly string[];
   parts: EquipmentParts;
   gearSetEnd?: ReactNode;
-  renderLink: RenderLink;
   renderPortrait: (portrait: Portrait) => ReactNode;
-  isParamActive?: (name: string, value: string) => boolean;
 }) {
+  const { config, job } = context;
   const framing = job.portrait?.framing ?? "face";
-  const context: LinkContext = { config, job, jobParam, ownParams, currentHref, renderLink, isParamActive };
   const column = { context, idPrefix, showSockets: parts.sockets };
   const gearSet = gearSetFor(config, job);
   const jobMenu = parts.jobMenu && config.jobs.length > 1;
