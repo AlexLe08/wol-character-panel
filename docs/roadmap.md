@@ -608,6 +608,14 @@
   `CharacterWindow` already did for its rows; now both components build
   it and pass it in. 25 lines fewer in `src/`. `compare-markup` found no
   difference in 7620 renders.
+- One loop for tabs, pages and blocks in `parseConfig` (2026-12-15, the
+  last refactor from the 2026-11-29 screening): the three each cut their
+  list at its limit, checked each entry against its schema and reported
+  the ones it rejected; `eachValid` does that now, and each keeps its own
+  duplicate check and what it builds; 6 lines fewer in `src/`. The
+  errors and their order are unchanged: 1200 inputs (each example and 299
+  broken copies of it, 1196 of them with errors) give the same result as
+  before, and `compare-markup` found no difference in 7620 renders.
 
 ## Tooling plan (done)
 
