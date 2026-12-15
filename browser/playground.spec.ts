@@ -1,8 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { tabTo } from "./helpers.ts";
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+import { tabTo, WCAG } from "./helpers.ts";
 
 // The playground's controls and header: each example opens in its own
 // theme (playground/example-info.ts), and the URL leaves out a value equal

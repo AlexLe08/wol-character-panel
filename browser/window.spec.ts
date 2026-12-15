@@ -1,6 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { pointerAway, tabTo, tooltipOf } from "./helpers.ts";
+import { box, pointerAway, tabTo, tooltipOf, violations, walkFocusRings } from "./helpers.ts";
 
 // CharacterWindow in the playground (view=window): tab and sub-tab links,
 // row tooltips, focus rings, the two layouts, and axe on every tab.
@@ -9,12 +8,6 @@ import { pointerAway, tabTo, tooltipOf } from "./helpers.ts";
 // `theme`, so a second one would be ignored.
 const windowUrl = (query = "") =>
   `/?view=window&fixture=portfolio${query.includes("&theme=") ? "" : "&theme=document"}${query}`;
-
-async function box(page: Page, selector: string) {
-  const found = await page.locator(selector).first().boundingBox();
-  expect(found, `${selector} is laid out`).not.toBeNull();
-  return found!;
-}
 
 // A block row's focusable face (a row with a tooltip), named by its label.
 const row = (page: Page, label: string) =>
@@ -558,43 +551,13 @@ for (const [theme, tab] of [
 ]) {
   test(`every focusable element in the window shows a focus ring (${theme}, ${tab})`, async ({ page }) => {
     await page.goto(windowUrl(`&theme=${theme}&tab=${tab}`));
-    // Counted with the job menu open; the walk opens it from the keyboard
-    // at its toggle, since focus landing outside the menu closes it.
-    const list = page.locator(".cs__jobs-list");
-    await list.evaluate((element: HTMLElement) => element.showPopover());
     // Visible ones only: a closed detail window's controls take no Tab stop.
-    const focusable = await page.locator(".cs").locator("a, summary, button, [tabindex='0'] >> visible=true").count();
-    await list.evaluate((element: HTMLElement) => element.hidePopover());
-    const seen: string[] = [];
-    let entered = false;
-    let left = false;
-    for (let i = 0; i < 120 && !left; i++) {
-      await page.keyboard.press("Tab");
-      const focused = await page.evaluate(() => {
-        const el = document.activeElement as HTMLElement | null;
-        if (!el?.closest(".cs")) return null;
-        const style = getComputedStyle(el);
-        return {
-          name: `${el.tagName.toLowerCase()} "${el.textContent?.trim().slice(0, 30)}"`,
-          outline: style.outlineStyle,
-          width: parseFloat(style.outlineWidth),
-          toggle: el.classList.contains("cs__jobs-toggle"),
-        };
-      });
-      if (!focused) {
-        left = entered;
-        continue;
-      }
-      entered = true;
-      seen.push(focused.name);
-      expect(focused.outline, `${focused.name} has an outline`).not.toBe("none");
-      expect(focused.width, `${focused.name} outline width`).toBeGreaterThanOrEqual(2);
-      if (focused.toggle) {
-        await page.keyboard.press("Enter");
-        await expect(list).toBeVisible();
-      }
-    }
-    expect(left, "Tab left the window").toBe(true);
+    const { seen, focusable } = await walkFocusRings(
+      page,
+      "a, summary, button, [tabindex='0'] >> visible=true",
+      120,
+      "window",
+    );
     expect(seen).toHaveLength(focusable);
     // The tab strip and the tab's own controls are among them.
     expect(seen.some((name) => name.includes("Attributes"))).toBe(true);
@@ -605,13 +568,6 @@ for (const [theme, tab] of [
 
 // axe on the window only, WCAG 2.2 A/AA, every tab of every example, in
 // both themes and both layouts, plus once with a row tooltip shown.
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-
-async function violations(page: Page) {
-  const found = (await new AxeBuilder({ page }).include(".cs").withTags(WCAG).analyze()).violations;
-  return found.map((v) => ({ rule: v.id, help: v.help, nodes: v.nodes.map((n) => n.target) }));
-}
-
 for (const fixture of ["adventurer", "portfolio", "minimal", "edge-cases"]) {
   for (const theme of ["document", "game"]) {
     for (const width of ["", "22"]) {

@@ -1,19 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
-import { slot, tabTo } from "./helpers.ts";
+import { expect, test } from "@playwright/test";
+import { slot, tabTo, violations } from "./helpers.ts";
 
 // axe-core on the panel only (not the playground's controls), against
 // WCAG 2.2 A and AA, in every example, both themes, both layouts. A
 // tooltip is display: none until shown, so axe checks one shown too, and
 // the open job menu.
-
-const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-
-async function violations(page: Page) {
-  const found = (await new AxeBuilder({ page }).include(".cs").withTags(WCAG).analyze()).violations;
-  // Rule id, help text and the offending elements, for a readable failure.
-  return found.map((v) => ({ rule: v.id, help: v.help, nodes: v.nodes.map((n) => n.target) }));
-}
 
 for (const fixture of ["adventurer", "portfolio", "minimal", "edge-cases"]) {
   for (const theme of ["document", "game"]) {
