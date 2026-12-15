@@ -586,6 +586,16 @@
   the current numbers, since some code doesn't need a test of its own.
   `CLAUDE.md` and the `reviewer` agent say so: a threshold doesn't go
   below 80, and new behaviour still gets tests.
+- Duplicated CSS rules merged (2026-12-15, the first refactor from the
+  2026-11-29 screening): the fields, levels and progress rows' icon
+  squares share the slots' square rule (the levels and progress rows its
+  game bevel too), a fields row's detail button shares the gear-set row's
+  button rules in both themes, and the slot names hidden at full width
+  share `.cs-visually-hidden`. 44 lines fewer. Compared server renders
+  unchanged (7620). Checked with a script that compares every declaration's
+  selector, value and cascade order before and after (no declaration
+  lost or added, no order flip between rules that can hit one element);
+  the browser tests and axe run in CI.
 
 ## Tooling plan (done)
 
