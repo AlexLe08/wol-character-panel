@@ -100,8 +100,12 @@ export async function startPlayground({ ref } = {}) {
   const cwd = ref ? checkout(ref) : root;
   const port = await freePort();
   const url = `http://localhost:${port}`;
-  // Its own process group, so stopping it stops Vite under npm too.
-  const server = spawn("npm", ["run", "dev", "--", "--port", String(port), "--strictPort"], {
+  // Its own process group, so stopping it stops Vite under npm too. Vite
+  // 8.4+ refuses a second dev server of the same project, so this worktree's
+  // bypasses the lock to run beside a `npm run dev`; a ref's checkout is
+  // another project to Vite, and may predate 8.4, which rejects the flag.
+  const lock = ref ? [] : ["--bypass-lock"];
+  const server = spawn("npm", ["run", "dev", "--", "--port", String(port), "--strictPort", ...lock], {
     cwd,
     detached: true,
     stdio: ["ignore", "ignore", "pipe"],
