@@ -12,7 +12,11 @@ the history. Plans live in [`roadmap.md`](roadmap.md).
   (lockfile only) plus the fix its browser job needs. Vite 8.4 refuses a
   second dev or preview server of the same project ("Found another Vite
   preview process"), and the browser tests start two previews.
-- Done: the bumps, taken as #84 has them.
-- Next: `--bypass-lock` where the repository runs a second server on
-  purpose; then the owner closes #84.
+- Done: the bumps, taken as #84 has them; `--bypass-lock` on the
+  browser tests' dev server and next demo, `scripts/preview.mjs` and
+  `scripts/pr-media.mjs` (this worktree's server only), and the Vite range
+  raised to `^8.4.1` (8.3 rejects the flag). `check.sh` passes here up to
+  the browser step, whose servers now all start; Chromium can't be
+  downloaded in this environment, so CI runs the browser tests.
+- Next: the owner merges this PR and closes #84.
 - Open questions: none

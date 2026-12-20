@@ -31,9 +31,13 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Never reuse a server already on a port: it could be another worktree's,
   // serving another branch's src/. A busy port fails (--strictPort) instead.
+  // Since 8.4, Vite refuses a second run of the same command (dev, preview
+  // or build) for the same project while one runs; --bypass-lock lets these
+  // run beside each other and beside a `npm run dev` left open, each on its
+  // own port.
   webServer: [
     {
-      command: `npm run dev -- --port ${PORT} --strictPort`,
+      command: `npm run dev -- --port ${PORT} --strictPort --bypass-lock`,
       url: `http://localhost:${PORT}`,
       reuseExistingServer: false,
     },
@@ -47,7 +51,7 @@ export default defineConfig({
     // The next demo, built as pages.yml builds it, under /next/ below the
     // stable one; into .logs/ so it doesn't clobber the build above.
     {
-      command: `vite build playground --base /wol-character-panel/next/ --outDir ../.logs/demo-next --emptyOutDir && vite preview playground --base /wol-character-panel/next/ --outDir ../.logs/demo-next --port ${NEXT_DEMO_PORT} --strictPort`,
+      command: `vite build playground --bypass-lock --base /wol-character-panel/next/ --outDir ../.logs/demo-next --emptyOutDir && vite preview playground --bypass-lock --base /wol-character-panel/next/ --outDir ../.logs/demo-next --port ${NEXT_DEMO_PORT} --strictPort`,
       url: `http://localhost:${NEXT_DEMO_PORT}/wol-character-panel/next/`,
       reuseExistingServer: false,
     },

@@ -46,6 +46,10 @@ glyph to its label's colour, which clears 4.5:1 in both themes. The demo
 tests build the demo site and serve it under `/wol-character-panel/` on
 port 5200, and under `/wol-character-panel/next/` (as the next demo) on
 5201, and check its images and links take each base path.
+Vite 8.4 and later refuse a second run of the same command (dev, preview
+or build) for the same project while one runs, so these servers, `scripts/preview.mjs` and
+`scripts/pr-media.mjs` pass `--bypass-lock` to run beside each other and
+beside a `npm run dev` you left open.
 
 ## Package checks
 

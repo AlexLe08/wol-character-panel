@@ -53,7 +53,9 @@ if (busy) throw new Error(`port ${PORT} is busy (another preview, or a dev serve
 
 // Its own process group, so stopping it stops Vite under npm too. That also
 // keeps a terminal's Ctrl-C from reaching it, hence the signal handlers.
-const server = spawn("npm", ["run", "dev", "--", "--port", String(PORT), "--strictPort"], {
+// --bypass-lock: Vite 8.4+ refuses a second dev server of the same project,
+// and this one runs beside a `npm run dev` on its own port.
+const server = spawn("npm", ["run", "dev", "--", "--port", String(PORT), "--strictPort", "--bypass-lock"], {
   cwd: root,
   detached: true,
   stdio: ["ignore", "ignore", "pipe"],
